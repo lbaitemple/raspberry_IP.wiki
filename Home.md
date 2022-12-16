@@ -37,6 +37,14 @@ sudo pip3 install docker-compose
 docker pull isrlab/ros2_dashing_rpi:full
 ```
 
+xwindow
+```
+sudo apt install xserver-xorg raspberrypi-ui-mods -y
+sudo apt-get install xrdp iptables -y
+sudo cp /etc/iptables/rules.v4 /etc/iptables/rules.v4.bak && sudo truncate -s 0 /etc/iptables/rules.v4
+sudo rm /usr/share/polkit-1/actions/org.freedesktop.color.policy
+sudo reboot
+```
 
 micro_ros_raspberrypi_pico_sdk
 ```
