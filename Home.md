@@ -48,6 +48,26 @@ sudo reboot
 
 micro_ros_raspberrypi_pico_sdk
 ```
+# Configure environment
+echo "export PICO_TOOLCHAIN_PATH=..." >> ~/.bashrc
+source ~/.bashrc
+
+# Install dependencies
 sudo apt install cmake g++ gcc-arm-none-eabi doxygen libnewlib-arm-none-eabi git python3
+git clone --recurse-submodules https://github.com/raspberrypi/pico-sdk.git $HOME/pico-sdk
+
+# Configure environment
+echo "export PICO_SDK_PATH=$HOME/pico-sdk" >> ~/.bashrc
+source ~/.bashrc
+
+cd micro_ros_raspberrypi_pico_sdk
+mkdir build
+cd build
+cmake ..
+make
+
+cp pico_micro_ros_example.uf2 /media/$USER/RPI-RP2
+
+docker run -it --rm -v /dev:/dev --privileged --net=host microros/micro-ros-agent:humble serial --dev /dev/ttyACM0 -b 115200
 
 ```
