@@ -60,6 +60,7 @@ git clone --recurse-submodules https://github.com/raspberrypi/pico-sdk.git $HOME
 echo "export PICO_SDK_PATH=$HOME/pico-sdk" >> ~/.bashrc
 source ~/.bashrc
 
+git clone https://github.com/micro-ROS/micro_ros_raspberrypi_pico_sdk
 cd micro_ros_raspberrypi_pico_sdk
 mkdir build
 cd build
