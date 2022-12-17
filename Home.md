@@ -3,7 +3,7 @@ Welcome to the raspberry_IP wiki!
 ```
 sudo apt update && sudo apt upgrade -y
 sudo apt-get install python3-pip python3-pil  i2c-tools git -y
-sudo pip3 install Adafruit_GPIO Adafruit_SSD1306 Adafruit_BBIO
+sudo pip3 install Adafruit_GPIO Adafruit_SSD1306 Adafruit_BBIO RPi.GPIO
 
 git clone  -b python3 https://github.com/lbaitemple/ubuntu_server_rpi
 sudo cp ubuntu_server_rpi/newtest2.sh /root/test2.sh
